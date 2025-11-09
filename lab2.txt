@@ -1,0 +1,77 @@
+##include <stdio.h>
+#define max 5
+
+char Q[max];
+int front = -1, rear = -1;
+
+void ins() {
+    char ele;
+    printf("Enter the element to insert in queue: ");
+    scanf(" %c", &ele);
+
+    if (rear == max - 1) {
+        printf("Queue is overflow!!
+");
+    } else if (rear == -1) {
+        front = 0;
+        rear = 0;
+        Q[rear] = ele;
+    } else {
+        rear++;
+        Q[rear] = ele;
+    }
+}
+
+void del() {
+    if (rear == -1) {
+        printf("Queue is underflow!!
+");
+    } else if (front == rear) {
+        printf("Deleted element is %c
+", Q[front]);
+        rear = -1;
+        front = -1;
+    } else {
+        printf("Deleted element is %c
+", Q[front]);
+        front++;
+    }
+}
+
+void display() {
+    int i;
+    if (front == -1) {
+        printf("Queue is empty!!
+");
+    } else {
+        for (i = front; i <= rear; i++) {
+            printf("%c ", Q[i]);
+        }
+        printf("
+");
+    }
+}
+
+int main() {
+    int choice;
+    do {
+        printf("
+Enter 1 to insert an element in queue
+2 to delete an element from queue
+3 to display the status of queue
+4 to exit
+");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1: ins(); break;
+            case 2: del(); break;
+            case 3: display(); break;
+            default: printf("Invalid choice!!
+");
+        }
+    } while(choice != 4);
+
+    return 0;
+}

@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+int main() {
+    struct node *head = NULL, *temp, *newnode;
+    int ele, count = 0;
+
+    while (1) {
+        printf("Enter element to insert into linked list (0 to stop): ");
+        scanf("%d", &ele);
+        if (ele == 0) break;
+
+        newnode = (struct node *)malloc(sizeof(struct node));
+        newnode->data = ele;
+        newnode->next = NULL;
+
+        if (head == NULL) {
+            temp = newnode;
+            head = newnode;
+        } else {
+            temp->next = newnode;
+            temp = temp->next;
+        }
+    }
+
+    // Display and count nodes
+    printf("Linked list is: ");
+    temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        count++;
+        temp = temp->next;
+    }
+    printf("NULL");
+    printf("Total number of nodes in linked list is: %d", count);
+
+    return 0;
+}
